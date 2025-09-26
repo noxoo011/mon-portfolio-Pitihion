@@ -18,3 +18,16 @@ nav ul {
     list-style: none;
     justify-content:  flex-end;
 }
+.gallery {
+    display: flex;
+    flex-wrap: wrap; /* Permet de passer à la ligne */
+    gap: 1rem;
+}
+
+.card {
+    flex-basis: 300px; /* Taille de base de la carte */
+    flex-grow: 1;      /* Les cartes grandissent pour remplir l'espace */
+    background-color: white;
+    padding: 1rem;
+    border-radius: 8px;
+}
