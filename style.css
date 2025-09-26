@@ -1,0 +1,20 @@
+body {
+	font-family: 'Segoe UI', Arial, sans-serif;
+	background-color: #f5f5fa;
+	color: #22223b;
+}
+
+header {
+    display: flex;
+    /* ??? : Quelle propriété pour pousser les éléments aux extrémités ? */
+    /* ??? : Quelle propriété pour centrer les éléments verticalement ? */
+    padding: 1rem 2rem;
+    background-color: white;
+}
+
+nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    justify-content:  flex-end;
+}
