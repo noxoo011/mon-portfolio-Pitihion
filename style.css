@@ -1,15 +1,57 @@
+/* Glassmorphism section separator */
+.glass-section {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 2rem 0;
+    padding: 2rem;
+}
 body {
-	font-family: 'Segoe UI', Arial, sans-serif;
-	background-color: #f5f5fa;
-	color: #22223b;
+    background-color: #eee;
+    color: #111;
+    /* ...autres styles... */
 }
 
-header {
-    display: flex;
-    /* ??? : Quelle propriété pour pousser les éléments aux extrémités ? */
-    /* ??? : Quelle propriété pour centrer les éléments verticalement ? */
-    padding: 1rem 2rem;
-    background-color: white;
+/* Responsive Design */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.2rem;
+    }
+
+    .nav-anim {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.1rem;
+        position: relative;
+        transition: color 0.2s, transform 0.3s cubic-bezier(.25,.8,.25,1), box-shadow 0.3s cubic-bezier(.25,.8,.25,1);
+        display: inline-block;
+    }
+    .nav-anim::after {
+        content: '';
+        display: block;
+        width: 0;
+        height: 2px;
+        background: #ffd166;
+        transition: width 0.3s cubic-bezier(.25,.8,.25,1);
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+    }
+    .nav-anim:hover {
+        color: #ffd166;
+        transform: scale(1.08);
+        box-shadow: 0 8px 24px rgba(255,255,255,0.18);
+        z-index: 2;
+    }
+    .nav-anim:hover::after {
+        width: 100%;
+    }
 }
 
 nav ul {
@@ -30,4 +72,12 @@ nav ul {
     background-color: white;
     padding: 1rem;
     border-radius: 8px;
+    transition: transform 0.3s cubic-bezier(.25,.8,.25,1), box-shadow 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    z-index: 1;
 }
